@@ -61,7 +61,7 @@ export default function FacialExpression({setSongs}) {
             _expression = expression;
           }
         }
-        axios.get(`http://localhost:3000/songs?mood=${_expression}`)
+        axios.get(`https://moody-player-backend-3aug.onrender.com/songs?mood=${_expression}`)
           .then(response => {
             setSongs(response.data.songs);
           })
