@@ -1,6 +1,7 @@
 // FacialExpression.jsx
 import React, { useEffect, useRef, useState } from "react";
 import * as faceapi from "face-api.js";
+import "./facialExpression.css";
 import axios from "axios";
 
 export default function FacialExpression({setSongs}) {
@@ -60,7 +61,13 @@ export default function FacialExpression({setSongs}) {
             _expression = expression;
           }
         }
-        console.log(_expression)
+        axios.get(`http://localhost:3000/songs?mood=${_expression}`)
+          .then(response => {
+            setSongs(response.data.songs);
+          })
+          .catch(error => {
+            console.error("Error fetching songs:", error);
+          });
  }
 
 
