@@ -1,0 +1,25 @@
+.mood-element {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 4rem;
+}
+
+.mood-element button{
+    padding: 0.7rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: #2c2c2c;
+    color: aliceblue;
+    cursor: pointer;
+}
+
+
+.user-video-feed{
+    height: 20rem;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: 1rem;
+}
