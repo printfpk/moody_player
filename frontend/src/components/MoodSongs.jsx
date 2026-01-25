@@ -12,36 +12,44 @@ const MoodSongs = ({ Songs }) => {
   };
 
   return (
-    <div className="mood-songs">
-      <h2>Recommended songs</h2>
-
-      {Songs.map((song, index) => (
-        <div className="song" key={index}>
-          <div className="title">
-            <h3>{song.title}</h3>
-            <p>{song.artist}</p>
+    <section className="recommended-tracks">
+      <h2 className="section-title">Recommended Tracks</h2>
+      <div className="tracks-list">
+        {Songs.length > 0 ? (
+          Songs.map((song, index) => (
+            <div className="track-item" key={index}>
+              <div className="track-info">
+                <h3 className="track-title">{song.title}</h3>
+                <p className="track-artist">{song.artist}</p>
+              </div>
+              <div className="track-controls">
+                {isPlaying === index && (
+                  <audio
+                    src={song.audio}
+                    style={{ display: "none" }}
+                    autoPlay={isPlaying === index}
+                  />
+                )}
+                <button 
+                  className="play-button" 
+                  onClick={() => handlePlayPause(index)}
+                >
+                  {isPlaying === index ? (
+                    <span className="pause-icon">⏸</span>
+                  ) : (
+                    <span className="play-icon">▶</span>
+                  )}
+                </button>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="no-tracks">
+            <p>Click "Start Listening" to get mood-based recommendations</p>
           </div>
-          <div className="play-pause-button">
-            {isPlaying === index && (
-              <audio
-                src={song.audio}
-                style={{
-                  display: "none",
-                }}
-                autoPlay={isPlaying === index}
-              ></audio>
-            )}
-            <button onClick={() => handlePlayPause(index)}>
-              {isPlaying === index ? (
-                <i className="ri-pause-circle-fill"></i>
-              ) : (
-                <i className="ri-play-circle-fill"></i>
-              )}
-            </button>
-          </div>
-        </div>
-      ))}
-    </div>
+        )}
+      </div>
+    </section>
   );
 };
 
